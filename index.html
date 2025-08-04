@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard Financeiro</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f3f3f3;
+    }
+    .sidebar {
+      background-color: #fbe0ba;
+      min-height: 100vh;
+    }
+    .sidebar .btn {
+      text-align: left;
+      width: 100%;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    .saldo-box {
+      background-color: #1eaa59;
+      color: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .content-card {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .btn-pagar {
+      background-color: #b30000;
+      color: white;
+    }
+    .btn-receber {
+      background-color: #00a29c;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="container-fluid">
+    <div class="row">
+      
+      <!-- Sidebar -->
+      <div class="col-md-2 sidebar d-flex flex-column align-items-center py-4">
+        <img src="https://via.placeholder.com/100x100?text=GoUp" alt="Logo" class="mb-3">
+
+        <div class="saldo-box w-100">
+          Saldo em Conta<br>
+          R$ 2.600,00
+        </div>
+
+        <button class="btn btn-danger">📄 LANÇAMENTO DESPESAS</button>
+        <button class="btn btn-success">📥 LANÇAMENTO RECEBIMENTOS</button>
+        <button class="btn btn-warning">💰 LANÇAMENTO DE VENDAS</button>
+        <button class="btn btn-primary">📊 RELATÓRIOS</button>
+        <button class="btn btn-info text-white">💳 SALDO EM CONTA</button>
+
+        <div class="mt-auto">
+          <a href="#" class="text-primary fw-bold text-decoration-none">🛠 Suporte</a>
+        </div>
+      </div>
+
+      <!-- Conteúdo Principal -->
+      <div class="col-md-10 p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h3>VISÃO GERAL</h3>
+          <div class="d-flex align-items-center">
+            <i class="bi bi-calendar3 me-2"></i>
+            <small>Filtrar Período<br><strong>01/01/2020 a 01/01/2021</strong></small>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="content-card text-center">
+              <h6>Contas a Pagar no Mês</h6>
+              <h3 class="text-danger">R$ 4.500,00</h3>
+              <button class="btn btn-pagar mt-2">VER RELATÓRIO DE CONTAS</button>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="content-card text-center">
+              <h6>Contas Pagas no Mês</h6>
+              <h3 class="text-success">R$ 8.500,00</h3>
+              <button class="btn btn-receber mt-2">VER RELATÓRIO DE PAGAMENTOS</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Espaço para gráficos -->
+        <div class="row">
+          <div class="col-md-6">
+            <div class="content-card">
+              <h6 class="text-center">Resultado de Vendas</h6>
+              <canvas id="vendasChart" height="150"></canvas>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="content-card">
+              <h6 class="text-center">Total Valor Recebido</h6>
+              <canvas id="recebidoChart" height="150"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="content-card">
+              <h6 class="text-center">Demonstrativo de Despesas Pagas</h6>
+              <canvas id="despesasChart" height="150"></canvas>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="content-card">
+              <h6 class="text-center">Demonstrativo Vendas por Canal</h6>
+              <canvas id="canaisChart" height="150"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // Os gráficos serão adicionados nas próximas etapas
+  </script>
+</body>
+</html>
